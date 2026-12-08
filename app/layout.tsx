@@ -4,7 +4,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 
 const majorMono = localFont({
-  src: "../public/fonts/MajorMonoDisplayRegular.ttf",
+  src: "../public/fonts/MajorMonoDisplayRegular.woff2",
   variable: "--font-major",
 });
 
