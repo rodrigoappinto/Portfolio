@@ -1,8 +1,5 @@
 import { Analytics } from "@vercel/analytics/react";
-import WelcomingPage from "./page";
-import PortfolioPage from "./PortfolioPage/page";
 import localFont from "next/font/local";
-import About from "./About/page";
 import "./globals.css";
 import type { Metadata } from "next";
 
@@ -25,9 +22,7 @@ export default function RootLayout({
       <body>
         <div className={majorMono.variable}>
           <div className="h-full w-full select-none font-majorMono text-[#776B5D] bg-[#F3EEEA]">
-            <WelcomingPage />
-            <PortfolioPage />
-            <About />
+            {children}
             <Analytics />
           </div>
         </div>

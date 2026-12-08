@@ -1,4 +1,4 @@
-import CameraManLogo from "../Components/CameraMan";
+import CameraManLogo from "./CameraMan";
 
 export default function About() {
   return (

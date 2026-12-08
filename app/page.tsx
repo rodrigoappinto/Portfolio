@@ -1,55 +1,17 @@
-"use client";
+import Welcome from "./Components/Welcome";
+import PortfolioSection from "./Components/PortfolioSection";
+import About from "./Components/About";
 
-import RunningLogo from "./Components/RunningLogo";
-import DownArrow from "./Components/DownArrow";
-import { motion } from "framer-motion";
-import { useRef } from "react";
+// Re-fetch the photo list from Firestore at most once an hour,
+// so new photos appear without a redeploy.
+export const revalidate = 3600;
 
-
-export default function WelcomingPage() {
-  const constraintsRef = useRef(null);
-
-  const scrollToPortfolio = () => {
-    const section = document.getElementById("portfolio");
-    section?.scrollIntoView({ behavior: "smooth" });
-  };
-
+export default function HomePage() {
   return (
-    <motion.div
-      className="flex h-screen w-full flex-col items-center justify-center"
-      ref={constraintsRef}
-    >
-      <motion.div className="absolute bottom-16">
-        <RunningLogo />
-      </motion.div>
-  
-      <motion.div className="absolute bottom-5 animate-pulse cursor-pointer" onClick={scrollToPortfolio}>
-        <DownArrow />
-      </motion.div>
-
-      <motion.div className="absolute top-5">
-        <p>Pinto DiGitAL JouRnAL</p>
-      </motion.div>
-
-      <motion.div className="flex items-center justify-center">
-        <motion.div
-          className="text-right text-4xl sm:text-7xl lg:text-9xl"
-          drag
-          dragConstraints={constraintsRef}
-          dragTransition={{ bounceStiffness: 100, bounceDamping: 10 }}
-        >
-          WelcoMe!
-        </motion.div>
-      </motion.div>
-      <motion.div
-        className="text-center text-sm sm:text-base lg:text-xl mt-2"
-        drag
-        dragConstraints={constraintsRef}
-        dragTransition={{ bounceStiffness: 100, bounceDamping: 10 }}
-      >
-        My naMe is rodrigo pinto <br /> i aM a photographer, and this is My
-        portfolio :)
-      </motion.div>
-    </motion.div>
+    <>
+      <Welcome />
+      <PortfolioSection />
+      <About />
+    </>
   );
 }

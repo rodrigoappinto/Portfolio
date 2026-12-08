@@ -1,8 +1,8 @@
 import { db } from "../db/firebase";
-import Portfolio from "../Components/Portfolio";
+import Portfolio from "./Portfolio";
 import { collection, getDocs } from 'firebase/firestore';
 
-export default async function PortfolioPage() {
+export default async function PortfolioSection() {
   const querySnapshot = await getDocs(collection(db, 'Portfolio'));
   const data = querySnapshot.docs
     .map((doc) => ({ id: doc.id, ...doc.data() } as { id: string; url: string; desc: string; loc: string }))
