@@ -1,55 +1,35 @@
-"use client";
-
 import RunningLogo from "./RunningLogo";
 import DownArrow from "./DownArrow";
-import { motion } from "framer-motion";
-import { useRef } from "react";
+import { DragArea, Draggable } from "./Draggable";
 
-
-export default function WelcomingPage() {
-  const constraintsRef = useRef(null);
-
-  const scrollToPortfolio = () => {
-    const section = document.getElementById("portfolio");
-    section?.scrollIntoView({ behavior: "smooth" });
-  };
-
+export default function Welcome() {
   return (
-    <motion.div
-      className="flex h-screen w-full flex-col items-center justify-center"
-      ref={constraintsRef}
-    >
-      <motion.div className="absolute bottom-16">
+    <DragArea className="flex h-screen w-full flex-col items-center justify-center">
+      <div className="absolute bottom-16">
         <RunningLogo />
-      </motion.div>
-  
-      <motion.div className="absolute bottom-5 animate-pulse cursor-pointer" onClick={scrollToPortfolio}>
-        <DownArrow />
-      </motion.div>
+      </div>
 
-      <motion.div className="absolute top-5">
-        <p>Pinto DiGitAL JouRnAL</p>
-      </motion.div>
-
-      <motion.div className="flex items-center justify-center">
-        <motion.div
-          className="text-right text-4xl sm:text-7xl lg:text-9xl"
-          drag
-          dragConstraints={constraintsRef}
-          dragTransition={{ bounceStiffness: 100, bounceDamping: 10 }}
-        >
-          WelcoMe!
-        </motion.div>
-      </motion.div>
-      <motion.div
-        className="text-center text-sm sm:text-base lg:text-xl mt-2"
-        drag
-        dragConstraints={constraintsRef}
-        dragTransition={{ bounceStiffness: 100, bounceDamping: 10 }}
+      <a
+        href="#portfolio"
+        aria-label="Scroll to portfolio"
+        className="absolute bottom-5 animate-pulse cursor-pointer"
       >
+        <DownArrow />
+      </a>
+
+      <div className="absolute top-5">
+        <p>Pinto DiGitAL JouRnAL</p>
+      </div>
+
+      <div className="flex items-center justify-center">
+        <Draggable className="text-right text-4xl sm:text-7xl lg:text-9xl">
+          WelcoMe!
+        </Draggable>
+      </div>
+      <Draggable className="mt-2 text-center text-sm sm:text-base lg:text-xl">
         My naMe is rodrigo pinto <br /> i aM a photographer, and this is My
         portfolio :)
-      </motion.div>
-    </motion.div>
+      </Draggable>
+    </DragArea>
   );
 }

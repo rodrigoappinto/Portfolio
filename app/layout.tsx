@@ -18,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-smooth">
       <body>
         <div className={majorMono.variable}>
           <div className="h-full w-full select-none font-majorMono text-[#776B5D] bg-[#F3EEEA]">
